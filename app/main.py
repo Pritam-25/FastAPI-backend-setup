@@ -40,6 +40,6 @@ app.include_router(api_router, prefix="/api/v1", tags=["version 1"])
 async def root():
     return BaseResponse(
         success=True,
-        message={"message": "Welcome to the Flight Booking System API"},
+        message={"message": "Backend is running!"},
         data={},
     )
