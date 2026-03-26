@@ -9,6 +9,8 @@ from app.core.exception_handler import (
 )
 from app.core.exceptions import AppException
 from app.schema.base_response import BaseResponse
+from fastapi.middleware.cors import CORSMiddleware
+from app.core.config import env
 
 
 @asynccontextmanager
@@ -22,16 +24,24 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=env.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.add_exception_handler(AppException, app_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 
-app.include_router(api_router, prefix="/api/v1")
+app.include_router(api_router, prefix="/api/v1", tags=["version 1"])
 
 
 @app.get("/")
 async def root():
     return BaseResponse(
         success=True,
-        message="Backend is running on port 8080",
+        message={"message": "Welcome to the Flight Booking System API"},
         data={},
     )

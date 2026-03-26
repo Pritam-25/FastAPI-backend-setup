@@ -1,12 +1,15 @@
 [project]
-name = "backed"
+name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Flight Booking Application backend"
 requires-python = ">=3.13"
 dependencies = [
+    "bcrypt>=4.0.1,<4.1",
     "fastapi[standard]>=0.135.2",
+    "passlib>=1.7.4",
     "psycopg>=3.3.3",
     "pydantic-settings>=2.13.1",
+    "pyjwt>=2.12.1",
     "python-dotenv>=1.2.2",
     "sqlmodel>=0.0.37",
     "uvicorn>=0.42.0",
