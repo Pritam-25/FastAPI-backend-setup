@@ -1,7 +1,8 @@
-from fastapi import HTTPException, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 from app.models.user_model import User
+from app.core.exceptions import AppException
 from app.repository.user_repo import UserRepository
+from fastapi import status
 
 
 class AuthService:
@@ -12,9 +13,9 @@ class AuthService:
         # Check if user with the same email already exists
         existing_user = await self.user_repo.get_user_by_email(email)
         if existing_user:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Email already registered",
+            raise AppException(
+                message="User already exists",
+                status_code=status.HTTP_409_CONFLICT,
             )
 
         # Create new user

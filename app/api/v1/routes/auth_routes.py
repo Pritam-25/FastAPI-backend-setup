@@ -3,7 +3,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.core.database import get_session
 from app.services.auth_service import AuthService
 from app.schema.user_schema import UserResponse, UserCreate
-from app.utils.base_resoponse import BaseResponse
+from app.schema.base_response import BaseResponse
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -20,4 +20,4 @@ async def register_user(data: UserCreate, session: AsyncSession = Depends(get_se
         success=True,
         message="User registered successfully",
         data=user,
-)
+    )
