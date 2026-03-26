@@ -2,7 +2,6 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from contextlib import asynccontextmanager
 from app.api.v1 import api_router
-from app.core.database import init_db
 from app.core.exception_handler import (
     app_exception_handler,
     validation_exception_handler,
@@ -16,7 +15,6 @@ from app.core.config import env
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
-    await init_db()
     yield
     # Shutdown (optional)
     # cleanup here
