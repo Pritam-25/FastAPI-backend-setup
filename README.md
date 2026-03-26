@@ -37,10 +37,10 @@ FastAPI backend template with async database access, JWT auth, standardized API 
 
 - API versioning under `/api/v1`
 - Auth endpoints:
-	- `POST /api/v1/auth/register`
-	- `POST /api/v1/auth/login`
+  - `POST /api/v1/auth/register`
+  - `POST /api/v1/auth/login`
 - Placeholder users endpoint:
-	- `GET /api/v1/users/`
+  - `GET /api/v1/users/`
 - Generic response envelope (`BaseResponse`)
 - Global exception and validation error handling
 - CORS configuration from environment variables
@@ -98,7 +98,7 @@ uv run alembic revision --autogenerate -m "describe change"
 uv run alembic upgrade head
 
 # Lint check
-ruff check 
+ruff check
 
 # Format
 ruff format
@@ -144,5 +144,3 @@ Content-Type: application/json
 	"password": "StrongPassword123"
 }
 ```
-
-
